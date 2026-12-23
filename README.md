@@ -11,7 +11,7 @@ The zoom comes from cropping the image. Scaling the crop makes it larger without
 | [`webcam_mpv.sh`](webcam_mpv.sh) | View a cropped webcam preview with low-latency options | Borderless mpv window fitted to 360 × 360 |
 | [`webcam_zoom.sh`](webcam_zoom.sh) | Publish the cropped feed as a PipeWire video source | 720 × 720 YUY2 video named `Zoom_Cam` |
 
-Both scripts use `/dev/video0`, request 30 frames per second, and set the webcam's brightness control to `150` before starting.
+Both scripts use `/dev/video0` and request 30 frames per second. They check for the mpv Flatpak or `gst-launch-1.0` before setting brightness to `150`. If the camera rejects the adjustment, the script warns you and continues with the current brightness.
 
 ## Requirements
 
@@ -103,7 +103,7 @@ Settings are edited directly in the scripts; there are no command-line options.
 | Setting | Where to change it |
 | --- | --- |
 | Camera device | Every `/dev/video0` occurrence in each script, including the brightness command |
-| Brightness | `--set-ctrl=brightness=150` in both scripts; choose a value supported by your camera or remove the line |
+| Brightness | `--set-ctrl=brightness=150` in both scripts. Choose a supported value or remove the command and its warning together. |
 | Capture mode | mpv's `video_size`, `framerate`, and `input_format`; GStreamer's `image/jpeg` caps |
 | Preview crop | `--vf=crop=400:400` in `webcam_mpv.sh` |
 | Preview size and position | `--autofit=360x360` and `--geometry=-20-20` in `webcam_mpv.sh` |

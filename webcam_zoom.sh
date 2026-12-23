@@ -1,6 +1,12 @@
 #!/bin/bash
 
-v4l2-ctl -d /dev/video0 --set-ctrl=brightness=150
+if ! command -v gst-launch-1.0 >/dev/null; then
+    echo "Install GStreamer tools before starting the camera feed." >&2
+    exit 1
+fi
+
+v4l2-ctl -d /dev/video0 --set-ctrl=brightness=150 ||
+    echo "Brightness adjustment failed. Continuing with the current setting." >&2
 
 gst-launch-1.0 \
     v4l2src device=/dev/video0 ! \
