@@ -4,9 +4,9 @@
 
 **Crop a Linux webcam to a square, preview it in mpv or share the feed through PipeWire.**
 
-![Linux · Bash](https://img.shields.io/badge/Linux-Bash-2e6975?logo=linux&logoColor=white)
-[![CI](https://github.com/oyogi/zoom-webcam/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oyogi/zoom-webcam/actions/workflows/ci.yml)
-[![License MIT](https://img.shields.io/badge/license-MIT-1a5fb4)](LICENSE)
+<a href="https://github.com/oyogi/zoom-webcam/actions/workflows/ci.yml"><img src="https://github.com/oyogi/zoom-webcam/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" align="middle"></a>
+`Linux · Bash`
+[`MIT`](LICENSE)
 
 [Requirements](#requirements) · [Quick start](#quick-start) · [Framing](#customize-the-frame) · [Português](README.pt-BR.md)
 

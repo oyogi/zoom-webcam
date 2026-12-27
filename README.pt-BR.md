@@ -4,9 +4,9 @@
 
 **Recorte a imagem da webcam no Linux, veja a prévia no mpv ou envie o vídeo pelo PipeWire.**
 
-![Linux · Bash](https://img.shields.io/badge/Linux-Bash-2e6975?logo=linux&logoColor=white)
-[![CI](https://github.com/oyogi/zoom-webcam/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oyogi/zoom-webcam/actions/workflows/ci.yml)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-1a5fb4)](LICENSE)
+<a href="https://github.com/oyogi/zoom-webcam/actions/workflows/ci.yml"><img src="https://github.com/oyogi/zoom-webcam/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" align="middle"></a>
+`Linux · Bash`
+[`MIT`](LICENSE)
 
 [Requisitos](#requisitos) · [Primeiros passos](#primeiros-passos) · [Enquadramento](#ajustar-o-enquadramento) · [English](README.md)
 
