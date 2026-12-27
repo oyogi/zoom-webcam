@@ -1,0 +1,40 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 292" width="808" height="292" role="img" aria-labelledby="title desc">
+  <title id="title">1280 × 720 → 400 × 400 → 720 × 720</title>
+  <desc id="desc">A centered square cut from a webcam frame and scaled up for PipeWire.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#437db1"/>
+      <stop offset="0.53" stop-color="#ffc69a"/>
+    </linearGradient>
+    <clipPath id="output"><rect x="558" y="48" width="216" height="216" rx="6"/></clipPath>
+    <g id="scene">
+      <rect width="384" height="216" rx="6" fill="url(#sky)"/>
+      <circle cx="215" cy="78" r="16" fill="#fff6cd"/>
+      <path d="M0 115L58 78L102 111L147 86L199 118L237 98L262 110L311 83L384 120V210H0Z" fill="#927997"/>
+      <path d="M0 159L93 124L125 136L180 92L244 144L296 108L384 165V210H0Z" fill="#375a79"/>
+      <path d="M150 116L180 92L208 115L191 110L182 114L175 108Z" fill="#f0e3df"/>
+      <path d="M0 139Q48 114 110 153T257 138T384 134V210Q384 216 378 216H6Q0 216 0 210Z" fill="#174850"/>
+      <path d="M4 216Q81 175 167 186T311 160L384 154V210Q384 216 378 216Z" fill="#0f3541"/>
+    </g>
+  </defs>
+  <rect width="808" height="292" rx="14" fill="#111d2b"/>
+  <use xlink:href="#scene" x="30" y="48"/>
+  <path d="M30 48H414V264H30ZM162 96V216H282V96Z" fill="#09182a" fill-rule="evenodd" opacity=".68"/>
+  <g fill="none" stroke="#a0eddc">
+    <rect x="162" y="96" width="120" height="120" stroke-width="2"/>
+    <path stroke-width="4" d="M161 112V95H178M266 95H283V112M283 200V217H266M178 217H161V200"/>
+    <path stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M448 156H522M510 144L522 156L510 168"/>
+  </g>
+  <g clip-path="url(#output)">
+    <use xlink:href="#scene" transform="translate(558 48) scale(1.8) translate(-132 -48)"/>
+  </g>
+  <g fill="#f1f7ff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold">
+    <text x="222" y="31">MJPEG · 1280 × 720</text>
+    <text x="666" y="31">PipeWire · 720 × 720</text>
+    <text x="485" y="129" fill="#a0eddc">400 × 400</text>
+    <text x="96" y="162">440</text>
+    <text x="348" y="162">440</text>
+    <text x="222" y="78">160</text>
+    <text x="222" y="247">160</text>
+  </g>
+</svg>

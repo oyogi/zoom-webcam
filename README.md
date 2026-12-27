@@ -1,17 +1,28 @@
+<div align="center">
+
 # Zoom Webcam
 
-Simple Bash scripts for a tighter webcam frame on Linux. Capture a 1280 × 720 MJPEG stream, crop it to a centered 400 × 400 square, and either view it in mpv or publish it to PipeWire as `Zoom_Cam`.
+**Crop a Linux webcam to a square, preview it in mpv or share the feed through PipeWire.**
 
-The zoom comes from cropping the image. Scaling the crop makes it larger without adding detail.
+![Linux · Bash](https://img.shields.io/badge/Linux-Bash-2e6975?logo=linux&logoColor=white)
+[![CI](https://github.com/oyogi/zoom-webcam/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oyogi/zoom-webcam/actions/workflows/ci.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-1a5fb4)](LICENSE)
 
-## Scripts
+[Requirements](#requirements) · [Quick start](#quick-start) · [Framing](#customize-the-frame) · [Português](README.pt-BR.md)
+
+<img src="docs/crop.svg" width="808" alt="A 1280 × 720 image with 440 pixels removed on each side and 160 above and below, leaving a 400 × 400 square scaled to 720 × 720">
+
+</div>
+
+The two Bash scripts use the same centered **400 × 400** crop. Scaling it up changes the size of the output without adding detail.
 
 | Script | Purpose | Output |
 | --- | --- | --- |
 | [`webcam_mpv.sh`](webcam_mpv.sh) | View a cropped webcam preview with low-latency options | Borderless mpv window fitted to 360 × 360 |
 | [`webcam_zoom.sh`](webcam_zoom.sh) | Publish the cropped feed as a PipeWire video source | 720 × 720 YUY2 video named `Zoom_Cam` |
 
-Both scripts use `/dev/video0` and request 30 frames per second. They check for the mpv Flatpak or `gst-launch-1.0` before setting brightness to `150`. If the camera rejects the adjustment, the script warns you and continues with the current brightness.
+> [!IMPORTANT]
+> Both scripts activate `/dev/video0` and try to set its brightness to `150`. The camera keeps the change after you stop the script. Check your current value first. If the camera rejects the adjustment, the script warns you and continues.
 
 ## Requirements
 
@@ -46,7 +57,7 @@ sudo dnf install git v4l-utils flatpak gstreamer1 \
 
 Fedora's `gstreamer1` package includes `gst-launch-1.0` and `gst-inspect-1.0`. The [pipewire-gstreamer package](https://packages.fedoraproject.org/pkgs/pipewire/pipewire-gstreamer/) provides `pipewiresink`.
 
-Your desktop must have a working PipeWire session to run `webcam_zoom.sh`; installing plugins alone does not configure one.
+Your desktop must have a working PipeWire session to run `webcam_zoom.sh`. Installing plugins alone does not configure one.
 
 #### mpv via Flatpak (both distributions)
 
@@ -62,8 +73,8 @@ See the [Flatpak documentation](https://docs.flatpak.org/en/latest/using-flatpak
 ## Quick start
 
 ```bash
-git clone https://github.com/oyogi/Zoom-Webcam.git
-cd Zoom-Webcam
+git clone https://github.com/oyogi/zoom-webcam.git
+cd zoom-webcam
 ```
 
 Find your webcam and check its supported capture modes and controls:
@@ -72,9 +83,10 @@ Find your webcam and check its supported capture modes and controls:
 v4l2-ctl --list-devices
 v4l2-ctl -d /dev/video0 --list-formats-ext
 v4l2-ctl -d /dev/video0 --list-ctrls
+v4l2-ctl -d /dev/video0 --get-ctrl=brightness
 ```
 
-If the camera uses a different device or capture mode, edit the scripts as described below before running them.
+The default is MJPEG at 1280 × 720 and 30 fps. If your device or capture mode differs, [update both scripts](#customize-the-frame) first. If you want to restore the brightness later, note the reported value now.
 
 ### Preview the cropped webcam
 
@@ -82,7 +94,7 @@ If the camera uses a different device or capture mode, edit the scripts as descr
 bash webcam_mpv.sh
 ```
 
-The preview requests a borderless window near the bottom-right corner, with a 20-pixel offset. Placement depends on your window manager or compositor. mpv's on-screen controls and default input bindings are disabled; stop it with **Ctrl+C** in the terminal that launched it.
+The preview requests a borderless window near the bottom-right corner, with a 20-pixel offset. Placement depends on your window manager or compositor. mpv's on-screen controls and default input bindings are disabled. Stop it with **Ctrl+C** in the terminal that launched it.
 
 ### Start the PipeWire camera feed
 
@@ -92,19 +104,19 @@ bash webcam_zoom.sh
 
 Keep the terminal open while using the feed. In an application that supports PipeWire cameras, look for `Zoom_Cam` in its camera selector. Stop the feed with **Ctrl+C**.
 
-The script publishes a PipeWire source; it does not create a `/dev/video*` loopback device. Visibility in Zoom or other conferencing apps depends on their camera backend and your desktop's PipeWire integration. Applications that only enumerate V4L2 devices may not list this source.
+The script publishes a PipeWire source. It does not create a `/dev/video*` loopback device. Visibility in Zoom or other conferencing apps depends on their camera backend and your desktop's PipeWire integration. Applications that only enumerate V4L2 devices may not list this source.
 
 Run one script at a time if your webcam does not support multiple simultaneous clients.
 
 ## Customize the frame
 
-Settings are edited directly in the scripts; there are no command-line options.
+Settings are edited directly in the scripts. There are no command-line options.
 
 | Setting | Where to change it |
 | --- | --- |
 | Camera device | Every `/dev/video0` occurrence in each script, including the brightness command |
 | Brightness | `--set-ctrl=brightness=150` in both scripts. Choose a supported value or remove the command and its warning together. |
-| Capture mode | mpv's `video_size`, `framerate`, and `input_format`; GStreamer's `image/jpeg` caps |
+| Capture mode | mpv's `video_size`, `framerate`, and `input_format` and GStreamer's `image/jpeg` caps |
 | Preview crop | `--vf=crop=400:400` in `webcam_mpv.sh` |
 | Preview size and position | `--autofit=360x360` and `--geometry=-20-20` in `webcam_mpv.sh` |
 | PipeWire crop | `videocrop top=160 bottom=160 left=440 right=440` in `webcam_zoom.sh` |
@@ -118,11 +130,11 @@ width:  1280 - 440 - 440 = 400
 height:  720 - 160 - 160 = 400
 ```
 
-For a centered square of size `S`, crop `(input_width - S) / 2` from each side and `(input_height - S) / 2` from the top and bottom. Use whole-pixel values that leave a positive frame size. A smaller crop gives a tighter frame; a larger crop includes more of the scene.
+For a centered square of size `S`, crop `(input_width - S) / 2` from each side and `(input_height - S) / 2` from the top and bottom. Use whole-pixel values that leave a positive frame size. A smaller crop gives a tighter frame. A larger crop includes more of the scene.
 
 If you change the capture resolution, recalculate the crop. See the [GStreamer crop documentation](https://gstreamer.freedesktop.org/documentation/videocrop/videocrop.html) and [mpv manual](https://mpv.io/manual/stable/) for additional options.
 
-Brightness changes apply to the camera itself and are not restored when the scripts exit.
+To restore brightness after stopping the script, replace `VALUE` with the original reading and use the same camera device, e.g. `v4l2-ctl -d /dev/video0 --set-ctrl=brightness=VALUE`.
 
 ## Troubleshooting
 
@@ -131,14 +143,12 @@ Brightness changes apply to the camera itself and are not restored when the scri
 | Camera missing or wrong image | Run `v4l2-ctl --list-devices` and update every device reference in the script. |
 | Device busy | Close other camera applications and stop the other script before retrying. |
 | Permission denied | Check device permissions and your desktop's camera access settings. For the preview, also check the mpv Flatpak's device permissions. |
-| Brightness error | Inspect `--list-ctrls`; the camera may use a different range or lack a brightness control. Adjust or remove the brightness command. |
+| Brightness error | Inspect `--list-ctrls`. The camera may use a different range or lack a brightness control. Adjust or remove the brightness command. |
 | Unsupported format or negotiation error | Inspect `--list-formats-ext` and choose a supported format, resolution, and frame rate. If switching away from MJPEG, also adapt the GStreamer caps and decoder. |
 | `no element "pipewiresink"` or another missing element | Install the corresponding GStreamer plugin package. Use `gst-inspect-1.0 pipewiresink` to check the PipeWire plugin. |
 | mpv Flatpak not found | Install `io.mpv.Mpv`. A native mpv installation alone does not satisfy the script's `flatpak run` command. |
-| `Zoom_Cam` missing from an app | Confirm the pipeline is still running and PipeWire is available. Reopen the app's camera selector; check whether the app supports PipeWire video sources. |
+| `Zoom_Cam` missing from an app | Confirm the pipeline is still running and PipeWire is available. Reopen the app's camera selector. Check whether the app supports PipeWire video sources. |
 
 When reporting an issue, include the script used, terminal error output, Linux distribution, and webcam capture modes.
 
-## License
-
-Licensed under the [MIT License](LICENSE).
+[Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/oyogi/zoom-webcam/issues/new?template=bug.yml) · [Security](SECURITY.md)
