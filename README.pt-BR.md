@@ -31,7 +31,9 @@ Os dois scripts Bash usam o mesmo recorte central de **400 × 400** pixels. A am
 - Para a prévia, Flatpak e [mpv do Flathub](https://flathub.org/en/apps/io.mpv.Mpv).
 - Para compartilhar o vídeo, uma sessão PipeWire ativa e os elementos `v4l2src`, `jpegdec`, `videocrop`, `videoscale`, `videoconvert`, `queue` e `pipewiresink` do GStreamer.
 
-### Ubuntu e Debian
+### Instalar dependências
+
+#### Ubuntu e Debian
 
 ```bash
 sudo apt update
@@ -40,16 +42,18 @@ sudo apt install git v4l-utils flatpak gstreamer1.0-tools \
     gstreamer1.0-pipewire
 ```
 
-### Fedora com DNF
+O pacote [gstreamer1.0-pipewire](https://packages.debian.org/stable/gstreamer1.0-pipewire) fornece o elemento `pipewiresink`.
+
+#### Fedora com DNF
 
 ```bash
 sudo dnf install git v4l-utils flatpak gstreamer1 \
     gstreamer1-plugins-base gstreamer1-plugins-good pipewire-gstreamer
 ```
 
-Os pacotes [gstreamer1.0-pipewire](https://packages.ubuntu.com/noble/gstreamer1.0-pipewire) e [pipewire-gstreamer](https://packages.fedoraproject.org/pkgs/pipewire/pipewire-gstreamer/) fornecem a integração com o PipeWire. A sessão do desktop precisa estar ativa.
+No Fedora, o pacote [pipewire-gstreamer](https://packages.fedoraproject.org/pkgs/pipewire/pipewire-gstreamer/) fornece o elemento `pipewiresink`. A sessão do desktop precisa estar com o PipeWire ativo.
 
-### mpv via Flatpak
+#### mpv via Flatpak
 
 Para a prévia em qualquer uma das distribuições, adicione o Flathub se necessário e instale o mpv com o [Flatpak](https://docs.flatpak.org/en/latest/using-flatpak.html).
 
@@ -85,6 +89,8 @@ bash webcam_mpv.sh
 O mpv pede uma janela a 20 pixels do canto inferior direito. A posição final depende do compositor. Os controles na tela e os atalhos padrão ficam desativados. Encerre com **Ctrl+C** no terminal.
 
 ### Iniciar a câmera no PipeWire
+
+Rode `gst-inspect-1.0 pipewiresink` para conferir o plugin antes de ligar a câmera. Se o GStreamer não o encontrar, confira o pacote da sua distribuição em [Instalar dependências](#instalar-dependências).
 
 ```bash
 bash webcam_zoom.sh

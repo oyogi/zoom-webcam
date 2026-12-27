@@ -44,7 +44,7 @@ sudo apt install git v4l-utils flatpak gstreamer1.0-tools \
     gstreamer1.0-pipewire
 ```
 
-The [GStreamer PipeWire package](https://packages.ubuntu.com/noble/gstreamer1.0-pipewire) supplies the PipeWire integration.
+The [gstreamer1.0-pipewire package](https://packages.debian.org/stable/gstreamer1.0-pipewire) provides the `pipewiresink` element.
 
 #### Fedora
 
@@ -59,7 +59,7 @@ Fedora's `gstreamer1` package includes `gst-launch-1.0` and `gst-inspect-1.0`. T
 
 Your desktop must have a working PipeWire session to run `webcam_zoom.sh`. Installing plugins alone does not configure one.
 
-#### mpv via Flatpak (both distributions)
+#### mpv via Flatpak
 
 Install the mpv Flatpak, adding Flathub if needed:
 
@@ -97,6 +97,8 @@ bash webcam_mpv.sh
 The preview requests a borderless window near the bottom-right corner, with a 20-pixel offset. Placement depends on your window manager or compositor. mpv's on-screen controls and default input bindings are disabled. Stop it with **Ctrl+C** in the terminal that launched it.
 
 ### Start the PipeWire camera feed
+
+Run `gst-inspect-1.0 pipewiresink` to check the plugin before turning on the camera. If GStreamer cannot find it, check the package for your distribution under [Install dependencies](#install-dependencies).
 
 ```bash
 bash webcam_zoom.sh
